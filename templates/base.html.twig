@@ -1,17 +1,30 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title|default('EcoShare') }}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header style="background:white;padding:.5rem 0;box-shadow:0 2px 8px rgba(15,23,42,0.04)">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <a href="/" style="text-decoration:none;color:var(--accent);font-weight:700">EcoShare</a>
+      <nav>
+        <a href="/" style="margin-right:1rem;text-decoration:none;color:var(--muted)">Accueil</a>
+        <a href="/dashboard" style="text-decoration:none;color:var(--muted)">Dashboard</a>
+      </nav>
+    </div>
+  </header>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+  <main>
+    <div class="container">
+      {{ content|raw }}
+    </div>
+  </main>
+
+  <footer style="padding:2rem 0;text-align:center;color:var(--muted)">
+    © {{ "now"|date('Y') }} EcoShare — Partagez pour préserver
+  </footer>
+</body>
 </html>
